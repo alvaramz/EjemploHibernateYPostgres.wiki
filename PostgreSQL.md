@@ -9,7 +9,7 @@ En ubuntu:
 En Ret Hat/CentOS:
 
 ```
- # yum install postgresql-server 
- # postgresql-setup initdb
- # systemctl enable postgresql.service
+# yum install postgresql-server 
+# postgresql-setup initdb
+# systemctl enable postgresql.service
 ```
