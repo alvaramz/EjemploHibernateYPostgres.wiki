@@ -31,3 +31,9 @@ $ psql
 psql (9.5.8)
 Type "help" for help.
 ```
+
+# Métodos de autenticación
+
+Los métodos de autenticación se definen en el archivo de configuración **pg_hba.conf**. Para obtener la ruta de este archivo de configuración, una vez ingresado en el programa psql, ejecutar la sentencia SQL:
+
+`SELECT name, setting FROM pg_settings WHERE category = 'File Locations' AND setting LIKE '%pg_hba.conf%';`
