@@ -53,3 +53,17 @@ Para obtener las rutas de los archivos de configuración, una vez iniciado el pr
 ```
 SELECT name, setting FROM pg_settings WHERE category = 'File Locations';
 ```
+
+Las rutas por defecto, en Ubuntu, utilizando PostgreSQL 9.5 son:
+
+```
+postgres=# SELECT name, setting FROM pg_settings WHERE category = 'File Locations';
+       name        |                 setting                  
+-------------------+------------------------------------------
+ config_file       | /etc/postgresql/9.5/main/postgresql.conf
+ data_directory    | /var/lib/postgresql/9.5/main
+ external_pid_file | /var/run/postgresql/9.5-main.pid
+ hba_file          | /etc/postgresql/9.5/main/pg_hba.conf
+ ident_file        | /etc/postgresql/9.5/main/pg_ident.conf
+(5 rows)
+```
