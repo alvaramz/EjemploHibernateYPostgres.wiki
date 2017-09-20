@@ -50,6 +50,6 @@ Existen 5 métodos de autenticación:
 
 Para obtener las rutas de los archivos de configuración, una vez iniciado el programa psql, ejecutar la siguiente sentencia:
 
-'''
+```
 SELECT name, setting FROM pg_settings WHERE category = 'File Locations';
-'''
+```
