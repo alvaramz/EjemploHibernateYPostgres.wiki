@@ -41,7 +41,7 @@ Los métodos de autenticación se definen en el archivo de configuración **pg_h
 Existen 5 métodos de autenticación:
 
 * **trust**: Este método valida dirección IP, usuario y el nombre de la base de datos. No toma en cuenta la contraseña y se recomienda únicamente para conexiones locales o privadas.
-* **md5**: Este método utiliza contraseñas encriptadas para realizar la conexión. Es el más utilizado.
-* **password**: En este método se utilizan las contraseñas sin encriptar.
 * **ident**: En este método se mapean las cuentas del sistema operativo con las de PostgreSQL, de manera que las contraseñas no se verifican. El mapeo se hace mediante el archivo de configuración **pg_ident.conf**.
+* **password**: En este método se utilizan las contraseñas sin encriptar.
+* **md5**: Este método utiliza contraseñas encriptadas para realizar la conexión. Es el más utilizado.
 * **reject**: Método que niega la conexión.
