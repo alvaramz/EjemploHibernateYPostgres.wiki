@@ -51,6 +51,15 @@ El comando psql para listar los roles es:
 
 `postgres=# \du`
 
+Una instalación de PostgreSQL nueva, en Ubuntu, muestra lo siguiente:
+```
+postgres=# \du
+                                   List of roles
+ Role name |                         Attributes                         | Member of 
+-----------+------------------------------------------------------------+-----------
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+```
+
 # Archivos de configuración
 
 Para obtener las rutas de los archivos de configuración, una vez iniciado el programa psql, ejecutar la siguiente sentencia:
