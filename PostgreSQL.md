@@ -99,6 +99,16 @@ Finalmente, para que se pueda hacer login con el usuario, es necesario modificar
 
 `ALTER ROLE prueba WITH LOGIN;`
 
+Una vez asignada la contraseña, y el atributo LOGIN, se pueden listar los roles utilizando la sentecia SQL:
+
+```
+postgres=# SELECT * FROM pg_user;
+ usename  | usesysid | usecreatedb | usesuper | userepl | usebypassrls |  passwd  | valuntil | useconfig 
+----------+----------+-------------+----------+---------+--------------+----------+----------+-----------
+ postgres |       10 | t           | t        | t       | t            | ******** |          | 
+ prueba   |    16384 | t           | f        | f       | f            | ******** | infinity | 
+(2 rows)
+```
 # Instalando pgadmin3 en Ubuntu y configurando la conexión con el usuario postgres
 
 Para instalar pgadmin3 en Ubuntu:
