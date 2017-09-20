@@ -131,6 +131,12 @@ postgres=# \l
 (4 rows)
 ```
 
+Para asignarle privilegios a un usuario, se puede hacer mediante la siguiente sentencia SQL:
+
+`postgres=# GRANT ALL PRIVILEGES ON DATABASE nombre_base to rol;`
+
+En este caso se asignan todos los privilegios.  Para más información sobre los privilegios, puede visitar: [5.6. Privileges - en la documentación oficial de PostgreSQL](https://www.postgresql.org/docs/current/static/ddl-priv.html)
+
 # Instalando pgadmin3 en Ubuntu y configurando la conexión con el usuario postgres
 
 Para instalar pgadmin3 en Ubuntu:
