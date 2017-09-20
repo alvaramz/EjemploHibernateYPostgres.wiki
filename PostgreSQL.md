@@ -13,3 +13,16 @@ En Ret Hat/CentOS:
 # postgresql-setup initdb
 # systemctl enable postgresql.service
 ```
+
+# Iniciando sesión con el usuario postgres
+
+Para iniciar sesión con el usuario postgres, desde la terminal debe cambiar a el usuario postgres:
+
+`$ su - postgres`
+
+Luego, iniciar el programa psql:
+
+```
+$ psql
+
+```
