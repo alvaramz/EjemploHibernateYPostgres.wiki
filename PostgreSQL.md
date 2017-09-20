@@ -89,6 +89,16 @@ Para crear un rol, se puede utilizar la siguiente sentencia SQL:
 CREATE ROLE prueba PASSWORD 'test' CREATEDB VALID UNTIL 'infinity';
 ```
 
+Para asignarle otra contraseña, se puede utilizar el comando '\password' o bien:
+
+'''
+postgres=# ALTER ROLE prueba WITH PASSWORD 'otracontraseña';
+'''
+
+Finalmente, para que se pueda hacer login con el usuario, es necesario modificar el **atributo** LOGIN, de la siguiente manera:
+
+`ALTER ROLE prueba WITH LOGIN;`
+
 # Instalando pgadmin3 en Ubuntu y configurando la conexión con el usuario postgres
 
 Para instalar pgadmin3 en Ubuntu:
