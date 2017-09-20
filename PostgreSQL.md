@@ -107,6 +107,22 @@ Para hacer una conexión remota, por ejemplo desde un equipo con la ip 10.52.12.
 host    all             all             10.52.12.7              md5 
 ```
 
+También es necesario modificar el archivo postresql.conf, para agregar la o las direcciones de escucha.
+
+```
+#------------------------------------------------------------------------------
+# CONNECTIONS AND AUTHENTICATION
+#------------------------------------------------------------------------------
+
+# - Connection Settings -
+
+listen_addresses = 'localhost,10.52.12.7'# what IP address(es) to listen on;
+                                        # comma-separated list of addresses;
+                                        # defaults to 'localhost'; use '*' for all
+                                        # (change requires restart)
+
+```
+
 Es necesario reiniciar el servicio para que los cambios tengan efecto.
 
 # Archivos de configuración
