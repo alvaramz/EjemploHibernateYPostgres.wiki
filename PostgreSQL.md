@@ -16,9 +16,11 @@ En Ret Hat/CentOS:
 
 # Iniciando sesión con el usuario postgres
 
-Para iniciar sesión con el usuario postgres, desde la terminal debe cambiar a el usuario postgres:
+Para iniciar sesión con el usuario postgres (en Ubuntu), desde la terminal debe ejecutar el programa psql utilizando el usuario postgres:
 
-`$ su - postgres`
+`$ sudo -u postgres psql postgres`
+
+En otros sistemas, se utilizara `$ su - postgres`
 
 Luego, iniciar el programa psql:
 
