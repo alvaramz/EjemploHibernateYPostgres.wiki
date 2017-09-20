@@ -1,0 +1,1 @@
+En esta página, se encuentra una guía para instalar y configurar PostgreSQL en un entorno Ubuntu.
