@@ -104,7 +104,7 @@ Para hacer una conexión remota, por ejemplo desde un equipo con la ip 10.52.12.
 ```
 # IPv4 conexión remota
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
-host    all             all             10.52.12.7              md5 
+host    all             all             10.52.12.7/26           md5
 ```
 
 También es necesario modificar el archivo postresql.conf, para agregar la o las direcciones de escucha.
