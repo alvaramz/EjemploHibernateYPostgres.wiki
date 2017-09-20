@@ -46,6 +46,26 @@ Existen 5 métodos de autenticación:
 * **md5**: Este método utiliza contraseñas encriptadas para realizar la conexión. Es el más utilizado.
 * **reject**: Método que niega la conexión.
 
+Para ver los métodos habilitados, se abre el archivo pg_hba.conf, la instalación inicial en ubuntu contiene lo siguiente:
+
+```
+# TYPE  DATABASE        USER            ADDRESS                 METHOD
+
+# "local" is for Unix domain socket connections only
+local   all             all                                     peer
+# IPv4 local connections:
+host    all             all             127.0.0.1/32            md5
+# IPv6 local connections:
+host    all             all             ::1/128                 md5
+# Allow replication connections from localhost, by a user with the
+# replication privilege.
+#local   replication     postgres                                peer
+#host    replication     postgres        127.0.0.1/32            md5
+#host    replication     postgres        ::1/128                 md5
+
+```
+
+
 # Roles
 El comando psql para listar los roles es:
 
@@ -59,6 +79,14 @@ postgres=# \du
 -----------+------------------------------------------------------------+-----------
  postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
 ```
+
+# Instalando pgadmin3 en Ubuntu y configurando la conexión con el usuario postgres
+
+Para instalar pgadmin3 en Ubuntu:
+
+`sudo apt-get install pgadmin3`
+
+Una vez abierto el programa, si se intenta ingresar utilizando el usuario postgres, el sistema no lo permitirá, pues utiliza un método que trabaje por TCP/IP (password o md5 preferiblemente), el cuál no está activado después de la instalación inicial.
 
 # Archivos de configuración
 
