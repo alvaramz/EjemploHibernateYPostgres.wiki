@@ -65,6 +65,7 @@ host    all             all             ::1/128                 md5
 
 ```
 
+En esta configuración, están habilitados los métodos md5 para localhost (en ipv4 e ipv6).
 
 # Roles
 El comando psql para listar los roles es:
@@ -86,7 +87,17 @@ Para instalar pgadmin3 en Ubuntu:
 
 `sudo apt-get install pgadmin3`
 
-Una vez abierto el programa, si se intenta ingresar utilizando el usuario postgres, el sistema no lo permitirá, pues utiliza un método que trabaje por TCP/IP (password o md5 preferiblemente), el cuál no está activado después de la instalación inicial.
+Una vez abierto el programa, si se intenta ingresar utilizando el usuario postgres, el sistema no lo permitirá, pues utiliza un método que trabaje por TCP/IP (password o md5 preferiblemente), el cuál requiere contraseña, y el usuario postgres no la tiene después de la instalación inicial. Para asignarle una contraseña a este usuario (esta contraseña será únicamente para el motor de base de datos, no para el sistema operativo, como se discutió en una sección anterior):
+
+`postgres=# \password  postgres`
+
+El sistema preguntará la contraseña de manera interactiva.
+
+Otra manera de hacerlo, sería mediante la sentencia SQL:
+
+`ALTER ROLE postgres WITH PASSWORD 'password';`
+
+Una vez hecho esto, podemos utilizar pgadmin3 para hacer una conexión local.
 
 # Archivos de configuración
 
