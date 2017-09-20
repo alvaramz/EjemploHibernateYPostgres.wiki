@@ -46,6 +46,11 @@ Existen 5 métodos de autenticación:
 * **md5**: Este método utiliza contraseñas encriptadas para realizar la conexión. Es el más utilizado.
 * **reject**: Método que niega la conexión.
 
+# Roles
+El comando psql para listar los roles es:
+
+`postgres=# \du`
+
 # Archivos de configuración
 
 Para obtener las rutas de los archivos de configuración, una vez iniciado el programa psql, ejecutar la siguiente sentencia:
