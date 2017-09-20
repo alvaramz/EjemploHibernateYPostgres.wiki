@@ -81,6 +81,14 @@ postgres=# \du
  postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
 ```
 
+## Crear un rol
+
+Para crear un rol, se puede utilizar la siguiente sentencia SQL:
+
+```
+CREATE ROLE prueba PASSWORD 'test' CREATEDB VALID UNTIL 'infinity';
+```
+
 # Instalando pgadmin3 en Ubuntu y configurando la conexión con el usuario postgres
 
 Para instalar pgadmin3 en Ubuntu:
