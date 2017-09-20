@@ -20,11 +20,14 @@ Para iniciar sesión con el usuario postgres (en Ubuntu), desde la terminal debe
 
 `$ sudo -u postgres psql postgres`
 
+El objetivo de que funcione así, es que por defecto el usuario postgres está desbloqueado, y cambiarle la contraseña para hacer un login con este usuario, lo desbloquearía, causando problemas de seguridad. Para más información, ver: [What's the default superuser username/password for postgres after a new install?](https://serverfault.com/questions/110154/whats-the-default-superuser-username-password-for-postgres-after-a-new-install)
+
 En otros sistemas, se utilizara `$ su - postgres`
 
 Luego, iniciar el programa psql:
 
 ```
 $ psql
-
+psql (9.5.8)
+Type "help" for help.
 ```
