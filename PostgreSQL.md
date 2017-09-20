@@ -99,7 +99,7 @@ Otra manera de hacerlo, sería mediante la sentencia SQL:
 
 Una vez hecho esto, podemos utilizar pgadmin3 para hacer una conexión local.
 
-Para hacer una conexión remota, es necesario modificar el archivo pg_hba.conf, para agregar una configuración de conexión md5, por ejemplo:
+Para hacer una conexión remota, por ejemplo desde un equipo con la ip 10.52.12.7, es necesario modificar el archivo pg_hba.conf, para agregar una configuración de conexión md5, por ejemplo:
 
 ```
 # IPv4 conexión remota
