@@ -123,7 +123,12 @@ listen_addresses = '*'                  # what IP address(es) to listen on;
 
 ```
 
-Es necesario reiniciar el servicio para que los cambios tengan efecto.
+Es necesario reiniciar el servicio para que los cambios tengan efecto. Algunas maneras de reiniciar o recargar el servicio son:
+```
+sudo service postgres restart
+invoke-rc.d postgresql restart
+invoke-rc.d postgresql reload
+```
 
 # Archivos de configuración
 
