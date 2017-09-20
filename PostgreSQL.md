@@ -8,7 +8,7 @@ En ubuntu:
 
 En Ret Hat/CentOS:
 
-```bash
+```sh
 # yum install postgresql-server 
 # postgresql-setup initdb
 # systemctl enable postgresql.service
