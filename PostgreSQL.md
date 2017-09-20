@@ -109,6 +109,28 @@ postgres=# SELECT * FROM pg_user;
  prueba   |    16384 | t           | f        | f       | f            | ******** | infinity | 
 (2 rows)
 ```
+## Crear una base de datos y darle permisos a un rol
+
+Una base de datos se puede crear mediante la sentencia SQL:
+
+`CREATE DATABASE nombre_base;`
+
+Una vez creada, podemos listar las bases de datos de la siguiente manera:
+
+```
+postgres=# \l
+                                   List of databases
+    Name     |  Owner   | Encoding |   Collate   |    Ctype    |   Access privileges   
+-------------+----------+----------+-------------+-------------+-----------------------
+ base_prueba | postgres | UTF8     | es_CR.UTF-8 | es_CR.UTF-8 | 
+ postgres    | postgres | UTF8     | es_CR.UTF-8 | es_CR.UTF-8 | 
+ template0   | postgres | UTF8     | es_CR.UTF-8 | es_CR.UTF-8 | =c/postgres          +
+             |          |          |             |             | postgres=CTc/postgres
+ template1   | postgres | UTF8     | es_CR.UTF-8 | es_CR.UTF-8 | =c/postgres          +
+             |          |          |             |             | postgres=CTc/postgres
+(4 rows)
+```
+
 # Instalando pgadmin3 en Ubuntu y configurando la conexión con el usuario postgres
 
 Para instalar pgadmin3 en Ubuntu:
