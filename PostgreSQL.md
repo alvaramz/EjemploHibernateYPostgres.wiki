@@ -45,3 +45,11 @@ Existen 5 métodos de autenticación:
 * **password**: En este método se utilizan las contraseñas sin encriptar.
 * **md5**: Este método utiliza contraseñas encriptadas para realizar la conexión. Es el más utilizado.
 * **reject**: Método que niega la conexión.
+
+# Archivos de configuración
+
+Para obtener las rutas de los archivos de configuración, una vez iniciado el programa psql, ejecutar la siguiente sentencia:
+
+'''
+SELECT name, setting FROM pg_settings WHERE category = 'File Locations';
+'''
