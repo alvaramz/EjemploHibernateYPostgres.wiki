@@ -207,3 +207,6 @@ postgres=# SELECT name, setting FROM pg_settings WHERE category = 'File Location
  ident_file        | /etc/postgresql/9.5/main/pg_ident.conf
 (5 rows)
 ```
+## Notas para integrar Hibernate con PostgreSQL
+
+Hibernate transforma todo a minúsculas al momento de hacer las sentencias, y al momento de usar las herramientas para generar los POJOs, por lo que tiene problemas si las tablas o las columnas tienen letras mayúsculas, por lo que hay que poner los nombre en minúsculas.
