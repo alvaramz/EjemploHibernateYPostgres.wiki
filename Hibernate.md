@@ -13,6 +13,14 @@ Para instalar las bibliotecas necesarias, en proyecto Maven, basta con agregar l
      <version>5.2.11.Final</version>
 </dependency>
 ```
+También es necesario instalar el driver JDBC que utilizará Hibernate para la conexión, en este caso, el de PostgreSQL:
+```xml
+<dependency>
+     <groupId>org.postgresql</groupId>
+     <artifactId>postgresql</artifactId>
+     <version>42.1.4</version>
+     </dependency>
+```
 
 
 # Más información
