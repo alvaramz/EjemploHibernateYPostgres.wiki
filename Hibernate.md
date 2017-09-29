@@ -19,7 +19,7 @@ También es necesario instalar el driver JDBC que utilizará Hibernate para la c
      <groupId>org.postgresql</groupId>
      <artifactId>postgresql</artifactId>
      <version>42.1.4</version>
-     </dependency>
+</dependency>
 ```
 
 
