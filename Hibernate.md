@@ -1,4 +1,4 @@
-# Guía rápida de hibernate
+# Guía rápida de hibernate en un proyecto Maven
 
 La presente página muestra una guía rápida de hibernate.
 
