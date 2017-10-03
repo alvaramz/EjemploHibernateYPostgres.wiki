@@ -47,6 +47,94 @@ A continuación, se observa un ejemplo de archivo de configuración. Se observan
 </hibernate-configuration>
 ```
 
+# Una clase guía que abstrae las acciones obtener lista e insertar:
+
+```java
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+
+import cr.ac.ucr.phc.db.HibernateUtil;
+import cr.ac.ucr.phc.db.entidades.Usuario;
+import cr.ac.ucr.phc.respuesta.Respuesta;
+import cr.ac.ucr.phc.respuesta.RespuestaLista;
+
+/**
+ * Esta clase abstrae los métodos repetitivos de acceso a datos.
+ * @author Ing. Adrián Alvarado Ramírez.
+ *
+ * @param <T> La entidad con que se está trabajando.
+ */
+public class Acceso<T> {
+	
+	private final String MENSAJE_ERROR_CONEXION = "Error de conexión con la base de datos";
+	
+	
+	public RespuestaLista<T> obtenerLista(String query, Class<T> clazz, Mensajes mensajes) {
+		RespuestaLista<T> respuesta = null;
+
+		SessionFactory sessionFactoy = HibernateUtil.getSessionFactory();
+
+		if (sessionFactoy != null) {
+			Session session;
+			session = HibernateUtil.getSessionFactory().openSession();
+
+			List<T> lista = null;
+
+			try {
+				lista = session.createQuery(query, clazz).getResultList();
+				respuesta = new RespuestaLista<>(mensajes.getAccionCorrecta(), null, true, lista);
+			} catch (Exception e) {
+				System.err.println(e.toString());
+
+				respuesta = new RespuestaLista<>(mensajes.getAccionFallida(), e.toString(), false, null);
+			} finally {
+				if (session.isOpen()) {
+					session.close();
+				}
+			}
+
+		} else {
+			respuesta = new RespuestaLista<>(MENSAJE_ERROR_CONEXION, null, false, null);
+		}
+
+		return respuesta;
+	}
+	
+	public Respuesta insertar(T entidad, Mensajes mensajes) {
+		Respuesta respuesta = null;
+		
+		SessionFactory sessionFactoy = HibernateUtil.getSessionFactory();
+		
+		if (sessionFactoy != null) {
+			Session session;
+			session = HibernateUtil.getSessionFactory().openSession();			
+			session.beginTransaction();
+			
+			try {
+				session.save(entidad);	
+				session.getTransaction().commit();
+				respuesta = new Respuesta(mensajes.getAccionCorrecta(),null,true);
+			}catch (Exception e) {								
+				session.getTransaction().rollback();
+				respuesta = new Respuesta(mensajes.getAccionFallida(),e.toString(),false);
+			}finally {
+				if(session.isOpen()) {
+					session.close();
+				}				
+			}
+			
+		}else {
+			respuesta = new Respuesta(MENSAJE_ERROR_CONEXION,null,false);			
+		}
+
+		return respuesta;
+	}
+	
+}
+```
+
 # Más información
 
 Para más información: [Hibernate ORM 5.2.11.Final User Guide](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html)
