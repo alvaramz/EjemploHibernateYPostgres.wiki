@@ -135,6 +135,33 @@ public class Acceso<T> {
 }
 ```
 
+Un ejemplo de uso de esta clase:
+```java
+import java.util.List;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+
+import cr.ac.ucr.phc.db.HibernateUtil;
+import cr.ac.ucr.phc.db.entidades.Usuario;
+import cr.ac.ucr.phc.respuesta.Respuesta;
+import cr.ac.ucr.phc.respuesta.RespuestaLista;
+
+public class AccesoUsuarios {
+
+	public RespuestaLista<Usuario> obtenerAutores() {
+		Mensajes mensajes = new Mensajes("Lista de usuario cargada", "Error al obtener la lista");
+		return new Acceso<Usuario>().obtenerLista("from Usuario", Usuario.class, mensajes);				
+	}
+
+	public Respuesta insertarUsuario(Usuario usuario) {
+		Mensajes mensajes = new Mensajes("Usuario guardado correctamente", "Error al insertar el usuario");
+		return new Acceso<Usuario>().insertar(usuario, mensajes);		
+	}
+
+}
+```
+
 # Más información
 
 Para más información: [Hibernate ORM 5.2.11.Final User Guide](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html)
