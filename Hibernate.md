@@ -161,6 +161,69 @@ public class AccesoUsuarios {
 
 }
 ```
+Las definiciones de Respuesta y RespuestaLista
+
+```java
+/**
+ * Respuesta de una operación.
+ * @author Ing. Adrián Alvarado Ramírez.
+ *
+ */
+public class Respuesta {
+	public String getMensaje() {
+		return mensaje;
+	}
+	public void setMensaje(String mensaje) {
+		this.mensaje = mensaje;
+	}
+	public String getMensajeBitacora() {
+		return mensajeBitacora;
+	}
+	public void setMensajeBitacora(String mensajeBitacora) {
+		this.mensajeBitacora = mensajeBitacora;
+	}
+	public boolean isResultado() {
+		return resultado;
+	}
+	public void setResultado(boolean resultado) {
+		this.resultado = resultado;
+	}
+	
+	public Respuesta(String mensaje, String mensajeBitacora, boolean resultado) {
+		super();
+		this.mensaje = mensaje;
+		this.mensajeBitacora = mensajeBitacora;
+		this.resultado = resultado;
+	}
+
+	private String mensaje;
+	private String mensajeBitacora;
+	private boolean resultado;
+}
+```
+```java
+import java.util.List;
+
+public class RespuestaLista<T> extends Respuesta {
+
+	
+	public RespuestaLista(String mensaje, String mensajeBitacora, boolean resultado, List<T> pLista) {
+		super(mensaje, mensajeBitacora, resultado);
+		lista = pLista;
+	}
+	
+	public List<T> getLista() {
+		return lista;
+	}
+
+	public void setLista(List<T> lista) {
+		this.lista = lista;
+	}
+
+	private List<T> lista;
+
+}
+```
 
 # Más información
 
